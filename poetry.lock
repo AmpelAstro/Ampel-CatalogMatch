@@ -1153,14 +1153,14 @@ testing = ["pylint", "pytest"]
 
 [[package]]
 name = "syrupy"
-version = "5.5.3"
+version = "7.0.4"
 description = "Pytest Snapshot Test Utility"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "syrupy-5.5.3-py3-none-any.whl", hash = "sha256:0b260a0c9dad55e1fb83818973dc36fbc1aea3fd5381592f442a986686c4171a"},
-    {file = "syrupy-5.5.3.tar.gz", hash = "sha256:fa21e4ae77c89ec5abfca513338d8a7eb916da6618ca0f8db301476e0768e57a"},
+    {file = "syrupy-7.0.4-py3-none-any.whl", hash = "sha256:c64bb3fab57ba4f2b1d2f0453648fa4e0be423b092582398f8cdf41557bf21af"},
+    {file = "syrupy-7.0.4.tar.gz", hash = "sha256:c800567e58860075a8b1da7743f5eb2f711edb3cf55895207cb897c3948b792a"},
 ]
 
 [package.dependencies]
@@ -1489,4 +1489,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11, <4"
-content-hash = "3c35172ca522eb2959a2da20cd18f0b3e3a0382a403581c04efd502eb3229d12"
+content-hash = "051dbeac045ef5eda06729da65611a274170ae956f20f3dde95554b1d30d5706"
