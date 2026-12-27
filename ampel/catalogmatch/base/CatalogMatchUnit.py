@@ -68,9 +68,9 @@ class BaseConeSearchRequest(TypedDict):
 
 
 class ConeSearchRequest(BaseConeSearchRequest, total=False):
-    keys_to_append: None | Sequence[str]
-    pre_filter: None | dict[str, Any]
-    post_filter: None | dict[str, Any]
+    keys_to_append: Sequence[str] | None
+    pre_filter: dict[str, Any] | None
+    post_filter: dict[str, Any] | None
 
 
 class CatalogItem(TypedDict):
@@ -105,9 +105,11 @@ def retry_transient_errors(
         stop=tenacity.stop_after_attempt(max_tries),
         retry=tenacity.retry_if_exception_type(requests.ConnectionError)
         | tenacity.retry_if_exception(
-            lambda e: isinstance(e, requests.HTTPError)
-            and e.response is not None
-            and e.response.status_code in transient_statuses
+            lambda e: (
+                isinstance(e, requests.HTTPError)
+                and e.response is not None
+                and e.response.status_code in transient_statuses
+            )
         ),
     )
 
@@ -140,7 +142,7 @@ class CatalogMatchUnitBase:
         ra: float,
         dec: float,
         catalogs: Sequence[ConeSearchRequest],
-    ) -> list[None | CatalogItem]: ...
+    ) -> list[CatalogItem | None]: ...
 
     @overload
     def _cone_search(
@@ -149,7 +151,7 @@ class CatalogMatchUnitBase:
         ra: float,
         dec: float,
         catalogs: Sequence[ConeSearchRequest],
-    ) -> list[None | list[CatalogItem]]: ...
+    ) -> list[list[CatalogItem] | None]: ...
 
     @retry_transient_errors()
     def _cone_search(
@@ -158,7 +160,7 @@ class CatalogMatchUnitBase:
         ra: float,
         dec: float,
         catalogs: Sequence[ConeSearchRequest],
-    ) -> list[bool] | list[None | CatalogItem] | list[None | list[CatalogItem]]:
+    ) -> list[bool] | list[CatalogItem | None] | list[list[CatalogItem] | None]:
         if not -90 <= dec <= 90:
             raise ValueError(
                 "Declination angle must be within -90 deg <= angle <= 90 deg, got {dec} deg"
@@ -181,12 +183,12 @@ class CatalogMatchUnitBase:
 
     def cone_search_nearest(
         self, ra: float, dec: float, catalogs: Sequence[ConeSearchRequest]
-    ) -> list[None | CatalogItem]:
+    ) -> list[CatalogItem | None]:
         return self._cone_search("nearest", ra, dec, catalogs)
 
     def cone_search_all(
         self, ra: float, dec: float, catalogs: Sequence[ConeSearchRequest]
-    ) -> list[None | list[CatalogItem]]:
+    ) -> list[list[CatalogItem] | None]:
         return self._cone_search("all", ra, dec, catalogs)
 
 
