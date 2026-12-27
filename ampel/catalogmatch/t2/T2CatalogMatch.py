@@ -58,9 +58,9 @@ class CatalogModel(AmpelBaseModel):
 
     use: Literal["extcats", "catsHTM"]
     rs_arcsec: float
-    keys_to_append: None | Sequence[str]
-    pre_filter: None | dict[str, Any]
-    post_filter: None | dict[str, Any]
+    keys_to_append: Sequence[str] | None
+    pre_filter: dict[str, Any] | None
+    post_filter: dict[str, Any] | None
     #: return all matches, not only the closest
     all: bool = False
 

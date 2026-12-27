@@ -25,8 +25,8 @@ class BaseCatalogMatchRequest(AmpelBaseModel):
 
 class ExtcatsMatchRequest(BaseCatalogMatchRequest):
     use: Literal["extcats"]
-    pre_filter: None | dict[str, Any]
-    post_filter: None | dict[str, Any]
+    pre_filter: dict[str, Any] | None
+    post_filter: dict[str, Any] | None
 
 
 CatalogMatchRequest = BaseCatalogMatchRequest | ExtcatsMatchRequest
@@ -43,16 +43,16 @@ class CatalogMatchFilter(CatalogMatchUnit, AbsAlertFilter):
 
     min_ndet: int
     accept: (
-        None
-        | CatalogMatchRequest
+        CatalogMatchRequest
         | AnyOf[CatalogMatchRequest]
         | AllOf[CatalogMatchRequest]
+        | None
     )
     reject: (
-        None
-        | CatalogMatchRequest
+        CatalogMatchRequest
         | AnyOf[CatalogMatchRequest]
         | AllOf[CatalogMatchRequest]
+        | None
     )
 
     # TODO: cache catalog lookups if deeply nested models ever become a thing

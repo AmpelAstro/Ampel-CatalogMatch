@@ -82,7 +82,7 @@ class TNSNames(CatalogMatchContextUnit, AbsBufferComplement):
 
     def _get_t2_result(
         self, record: AmpelBuffer, unit_id: str
-    ) -> None | dict[str, Any]:
+    ) -> dict[str, Any] | None:
         """
         Get the result of the latest invocation of the given unit
         """
