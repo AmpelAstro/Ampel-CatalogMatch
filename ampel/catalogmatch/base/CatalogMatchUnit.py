@@ -11,7 +11,9 @@ from functools import cached_property
 from typing import (
     Any,
     Literal,
+    ParamSpec,
     TypedDict,
+    TypeVar,
     overload,
 )
 
@@ -76,13 +78,23 @@ class CatalogItem(TypedDict):
     dist_arcsec: float
 
 
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
+
+
 def retry_transient_errors(
     statuses: Sequence[int] = (502, 503, 504, 429, 408),
     max_tries: int = 5,
     factor: float = 2.0,
     max_delay: float = 60.0,
     initial_delay: float = 1.0,
-) -> Callable[[tenacity.WrappedFn], tenacity.WrappedFn]:
+) -> Callable[[Callable[_P, _R]], Callable[_P, _R]]:
+    # tenacity >=9.2 types retry() as returning a ParamSpec-based
+    # _RetryDecorated[P, R] rather than the old WrappedFn-bound Callable.
+    # _RetryDecorated satisfies Callable[_P, _R] structurally (it defines a
+    # matching __call__), so this annotation stays accurate without
+    # depending on tenacity's private _RetryDecorated type.
+
     transient_statuses = set(statuses)
     return tenacity.retry(
         wait=tenacity.wait_exponential_jitter(
